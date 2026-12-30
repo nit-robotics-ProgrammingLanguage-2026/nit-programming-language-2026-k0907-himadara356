@@ -11,7 +11,8 @@ int main(void)
     {
         // 改行文字を除去
         str[strcspn(str, "\r\n")] = '\0';
-        if (is_palindrome(str))
+        int n = strlen(str);
+        if (is_palindrome(str) == (n/2))
         {
             printf("OK");
         }
@@ -24,7 +25,17 @@ int main(void)
 }
 
 int is_palindrome(char str[])
-{
-    /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
-    return 0;
+{ 
+ /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
+    int ok = 0;
+    int m = strlen(str);
+    for(int i = 0;i<m/2;i++)
+        {
+            if(str[i] == str[m-i])
+            {
+                ok = ok + 1;
+            }
+        }
+  
+    return ok;
 }
