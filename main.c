@@ -33,19 +33,21 @@ int is_palindrome(char str[])
     char z = 'A';
    
     for(int i = 0;i<m/2;i++)
-        {
+{
+            if (str[i] >= 'A' && str[i] <= 'Z')
+      {
+            str[i] = str[i] - 'A' + 'a';
+      }
+             if (str[m-i-1] >= 'A' && str[m-i-1] <= 'Z')
+     {
+             str[m-i-1] = str[m-i-1] - 'A' + 'a';
+     }
+    
             if(str[i] == str[m-i-1])
             {
                 ok = ok + 1;
             }
-            else if(str[i] == (str[m-i-1]-'A'))
-            {
-                ok = ok + 1;
-            }
-            else if(str[i] == (str[m-i-1]+'A'))
-            {
-                ok = ok + 1;
-            }
+    
         }
     return ok;
 }
