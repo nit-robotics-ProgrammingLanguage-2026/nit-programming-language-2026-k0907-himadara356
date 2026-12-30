@@ -19,6 +19,7 @@ int main(void)
         else
         {
             printf("NG");
+             
         }
     }
     return 0;
@@ -29,13 +30,22 @@ int is_palindrome(char str[])
  /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
     int ok = 0;
     int m = strlen(str);
+    char z = 'A';
+   
     for(int i = 0;i<m/2;i++)
         {
-            if(str[i] == str[m-i])
+            if(str[i] == str[m-i-1])
+            {
+                ok = ok + 1;
+            }
+            else if(str[i] == (str[m-i-1]-'A'))
+            {
+                ok = ok + 1;
+            }
+            else if(str[i] == (str[m-i-1]+'A'))
             {
                 ok = ok + 1;
             }
         }
-  
     return ok;
 }
